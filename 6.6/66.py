@@ -26,7 +26,16 @@ for i in nejausi_jautajumi:
 print(f"{vards}, jūs nopelnījāt {punkti} punktus!")
 
 
+with open("66_highscore.csv", "a", encoding="utf-8") as fails:
+    fails.write(f"{vards},{punkti}\n")
 
+rezultati = []
 
+with open("66_highscore.csv", "r", encoding="utf-8") as fails:
+    for rinda in fails:
+        sadalita_rinda = rinda.strip().split(",")
+        rezultati.append({"vards": sadalita_rinda[0], "punkti": int(sadalita_rinda[1])})
 
-
+rezultati.sort(key=lambda x: x["punkti"], reverse=True)
+for ieraksts in rezultati[:5]:
+    print(f"{ieraksts['vards']}: {ieraksts['punkti']}")
